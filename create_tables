@@ -1,0 +1,36 @@
+CREATE TABLE employees (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    email VARCHAR(190) NOT NULL,
+    name VARCHAR(190) NULL,
+    phone VARCHAR(50) NULL,
+    department VARCHAR(150) NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT uniq_employees_email UNIQUE (email),
+    INDEX idx_department (department),
+    INDEX idx_phone (phone)
+
+) ENGINE=InnoDB 
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE employee_conflicts (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    employee_email VARCHAR(190) NOT NULL,
+    conflict_data LONGTEXT NOT NULL,  
+
+    source_file VARCHAR(255) NULL,
+    csv_row_number INT NULL,          
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX idx_employee_email (employee_email),
+    INDEX idx_created_at (created_at)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
